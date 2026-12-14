@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "mode": "fixture",
+  "base_id": "demo-a",
+  "trial_id": "demo-b",
+  "asr_version": "fixture",
+  "speaker_version": "fixture-2d",
+  "normalization": "conservative-v1",
+  "pairs": [
+    {
+      "id": "t01",
+      "scene": "chat",
+      "slice": "short",
+      "original": "早上好！",
+      "reference": "早上好！",
+      "spoken": "早上好！",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "早上好！",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "早上好",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "早上好！",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "早上好",
+        "embedding": [
+          0.82,
+          0.5723635208501675
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "scene": "reminder",
+      "slice": "short",
+      "original": "明天早上八点见。",
+      "reference": "明天早上八点见。",
+      "spoken": "明天早上八点见。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "明天早上八点见。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "明天早上八点见",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "明天早上八点见。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "明天早上八点见。",
+        "embedding": [
+          0.78,
+          0.6257795138864806
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "scene": "learning",
+      "slice": "short",
+      "original": "一两个苹果。",
+      "reference": "一两个苹果。",
+      "spoken": "一两个苹果。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "一两个苹果。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "一个苹果",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "一两个苹果。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "一两个苹果",
+        "embedding": [
+          0.74,
+          0.6726068688320095
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "scene": "action",
+      "slice": "short",
+      "original": "先不要关灯。",
+      "reference": "先不要关灯。",
+      "spoken": "先不要关灯。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "先不要关灯。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "先不要关灯",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "先不要关灯。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "先要关灯",
+        "embedding": [
+          0.83,
+          0.5577633906953736
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "scene": "story",
+      "slice": "long",
+      "original": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+      "reference": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+      "spoken": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "雨停了小鹿打开窗户看见云层后面有一道彩虹",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "雨停了小鹿打开窗户看见云层后面有彩虹",
+        "embedding": [
+          0.69,
+          0.7238093671679029
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "scene": "news",
+      "slice": "long",
+      "original": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+      "reference": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+      "spoken": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+        "embedding": [
+          0.71,
+          0.7042016756583301
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "scene": "comfort",
+      "slice": "long",
+      "original": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+      "reference": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+      "spoken": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "没关系慢慢说我在这里听你讲我们可以从第一件事说起",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "没关系慢慢说我在这听你讲我们可以从第一件事说起",
+        "embedding": [
+          0.68,
+          0.7332121111929343
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "scene": "science",
+      "slice": "long",
+      "original": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+      "reference": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+      "spoken": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+      "condition_id": "demo-voice",
+      "eval_ref_id": "demo-ref",
+      "speaker_ref": [
+        1,
+        0
+      ],
+      "base": {
+        "spoken": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+        "embedding": [
+          0.75,
+          0.6614378277661477
+        ]
+      },
+      "trial": {
+        "spoken": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+        "condition_id": "demo-voice",
+        "eval_ref_id": "demo-ref",
+        "status": "ok",
+        "asr": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+        "embedding": [
+          0.76,
+          0.6499230723708769
+        ]
+      }
+    }
+  ]
+}

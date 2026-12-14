@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Voice Eval Lab</title>
+    <style>body{max-width:1060px;margin:4% auto;padding:0 4%;font:16px/1.65 system-ui;background:#f5f7f6;color:#102e40}b{color:#126654;letter-spacing:1px}h1{font-size:clamp(24px,4vw,40px);margin:9px 0}section{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}article{border-top:4px solid #088572;background:white;padding:22px}h2{font:600 36px monospace;margin:10px 0}p,td:last-child{color:#46616a}table{border-collapse:collapse;background:white;width:100%;font-size:14px}td,th{padding:12px;text-align:left;border-bottom:1px solid #d6e0dc}div{overflow:auto}code{overflow-wrap:anywhere}</style><b>VOICE EVAL LAB　 /　 合成指标样例 · 仅验证统计逻辑</b><h1>按文本分组检查版本变化</h1>
+    <p>同文配对 8 组　·　声纹有效 8 组　·　转写有效 8 组　·　差值为候选减基线</p>
+    <section><article>long　·　4 对有效声纹
+        <h2>-0.0400</h2>Δ SIM　·　下降 3 对<p>探索性 95% 区间　-0.0650 / -0.0075</p></article><article>short　·　4 对有效声纹
+        <h2>+0.0425</h2>Δ SIM　·　下降 1 对<p>探索性 95% 区间　+0.0100 / +0.0750</p></article></section><h3>整批字错率</h3><p>基线 0.87%　候选 3.48%　按参考总字符数加权。转写差异需回听确认。</p>
+    <div><table><tr><th>编号</th><th>实际输入</th><th>Δ SIM</th><th>复核线索</th></tr><tr><td>t01</td><td>早上好！</td><td>+0.0700</td>
+        <td>base:format_only, trial:format_only</td></tr><tr><td>t02</td><td>明天早上八点见。</td><td>+0.0300</td>
+        <td>base:format_only</td></tr><tr><td>t03</td><td>一两个苹果。</td><td>-0.0100</td>
+        <td>base:transcript_diff, trial:format_only, sim_down</td></tr><tr><td>t04</td><td>先不要关灯。</td><td>+0.0800</td>
+        <td>base:format_only, trial:transcript_diff</td></tr><tr><td>t05</td><td>雨停了，小鹿打开窗户，看见云层后面有一道彩虹。</td><td>-0.0600</td>
+        <td>base:format_only, trial:transcript_diff, sim_down</td></tr><tr><td>t06</td><td>今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。</td><td>-0.0400</td>
+        <td>base:format_only, trial:format_only, sim_down</td></tr><tr><td>t07</td><td>没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。</td><td>-0.0700</td>
+        <td>base:format_only, trial:transcript_diff, sim_down</td></tr><tr><td>t08</td><td>月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。</td><td>+0.0100</td>
+        <td>base:format_only, trial:format_only</td></tr></table></div>
+    <p>区间按文本配对重采样 2,000 次。样例向量为手工构造，请勿据此排名模型。未观测记为 —。</p><code>SHA256 367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2</code></html>

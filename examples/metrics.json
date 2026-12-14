@@ -1,0 +1,526 @@
+{
+  "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+  "protocol": {
+    "schema": 1,
+    "mode": "fixture",
+    "base_id": "demo-a",
+    "trial_id": "demo-b",
+    "asr_version": "fixture",
+    "speaker_version": "fixture-2d",
+    "normalization": "conservative-v1"
+  },
+  "all": {
+    "n": 8,
+    "cer_pairs": 8,
+    "sim_pairs": 8,
+    "delta": 0.0012500000000000011,
+    "lower": 4,
+    "ci": [
+      -0.03375000000000003,
+      0.03624999999999998
+    ],
+    "base": {
+      "success": 8,
+      "audio": 0,
+      "cer": 0.008695652173913044,
+      "raw_cer": 0.13636363636363635,
+      "sim": 0.75
+    },
+    "trial": {
+      "success": 8,
+      "audio": 0,
+      "cer": 0.034782608695652174,
+      "raw_cer": 0.15151515151515152,
+      "sim": 0.75125
+    }
+  },
+  "slices": {
+    "long": {
+      "n": 4,
+      "cer_pairs": 4,
+      "sim_pairs": 4,
+      "delta": -0.03999999999999998,
+      "lower": 3,
+      "ci": [
+        -0.06499999999999995,
+        -0.007500000000000007
+      ],
+      "base": {
+        "success": 4,
+        "audio": 0,
+        "cer": 0.0,
+        "raw_cer": 0.12037037037037036,
+        "sim": 0.75
+      },
+      "trial": {
+        "success": 4,
+        "audio": 0,
+        "cer": 0.031578947368421054,
+        "raw_cer": 0.14814814814814814,
+        "sim": 0.71
+      }
+    },
+    "short": {
+      "n": 4,
+      "cer_pairs": 4,
+      "sim_pairs": 4,
+      "delta": 0.04249999999999998,
+      "lower": 1,
+      "ci": [
+        0.009999999999999981,
+        0.07499999999999996
+      ],
+      "base": {
+        "success": 4,
+        "audio": 0,
+        "cer": 0.05,
+        "raw_cer": 0.20833333333333334,
+        "sim": 0.75
+      },
+      "trial": {
+        "success": 4,
+        "audio": 0,
+        "cer": 0.05,
+        "raw_cer": 0.16666666666666666,
+        "sim": 0.7925
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "t01",
+      "scene": "chat",
+      "slice": "short",
+      "original": "早上好！",
+      "spoken": "早上好！",
+      "reference": "早上好！",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "早上好",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "早上好",
+        "normalized_asr": "早上好",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 4
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 3
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "早上好",
+        "normalized_asr": "早上好",
+        "sim": 0.82,
+        "raw_counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 4
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 3
+        }
+      },
+      "delta": 0.06999999999999995,
+      "flags": [
+        "base:format_only",
+        "trial:format_only"
+      ]
+    },
+    {
+      "id": "t02",
+      "scene": "reminder",
+      "slice": "short",
+      "original": "明天早上八点见。",
+      "spoken": "明天早上八点见。",
+      "reference": "明天早上八点见。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "明天早上八点见",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "明天早上八点见",
+        "normalized_asr": "明天早上八点见",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 8
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 7
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "明天早上八点见。",
+        "normalized_asr": "明天早上八点见",
+        "sim": 0.78,
+        "raw_counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 8
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 7
+        }
+      },
+      "delta": 0.030000000000000027,
+      "flags": [
+        "base:format_only"
+      ]
+    },
+    {
+      "id": "t03",
+      "scene": "learning",
+      "slice": "short",
+      "original": "一两个苹果。",
+      "spoken": "一两个苹果。",
+      "reference": "一两个苹果。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "一两个苹果",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "一个苹果",
+        "normalized_asr": "一个苹果",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 2,
+          "I": 0,
+          "N": 6
+        },
+        "counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 5
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "一两个苹果",
+        "normalized_asr": "一两个苹果",
+        "sim": 0.74,
+        "raw_counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 6
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 5
+        }
+      },
+      "delta": -0.010000000000000009,
+      "flags": [
+        "base:transcript_diff",
+        "trial:format_only",
+        "sim_down"
+      ]
+    },
+    {
+      "id": "t04",
+      "scene": "action",
+      "slice": "short",
+      "original": "先不要关灯。",
+      "spoken": "先不要关灯。",
+      "reference": "先不要关灯。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "先不要关灯",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "先不要关灯",
+        "normalized_asr": "先不要关灯",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 6
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 5
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "先要关灯",
+        "normalized_asr": "先要关灯",
+        "sim": 0.83,
+        "raw_counts": {
+          "S": 0,
+          "D": 2,
+          "I": 0,
+          "N": 6
+        },
+        "counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 5
+        }
+      },
+      "delta": 0.07999999999999996,
+      "flags": [
+        "base:format_only",
+        "trial:transcript_diff"
+      ]
+    },
+    {
+      "id": "t05",
+      "scene": "story",
+      "slice": "long",
+      "original": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+      "spoken": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+      "reference": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "雨停了小鹿打开窗户看见云层后面有一道彩虹",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "雨停了小鹿打开窗户看见云层后面有一道彩虹",
+        "normalized_asr": "雨停了小鹿打开窗户看见云层后面有一道彩虹",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 3,
+          "I": 0,
+          "N": 23
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 20
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "雨停了小鹿打开窗户看见云层后面有彩虹",
+        "normalized_asr": "雨停了小鹿打开窗户看见云层后面有彩虹",
+        "sim": 0.69,
+        "raw_counts": {
+          "S": 0,
+          "D": 5,
+          "I": 0,
+          "N": 23
+        },
+        "counts": {
+          "S": 0,
+          "D": 2,
+          "I": 0,
+          "N": 20
+        }
+      },
+      "delta": -0.06000000000000005,
+      "flags": [
+        "base:format_only",
+        "trial:transcript_diff",
+        "sim_down"
+      ]
+    },
+    {
+      "id": "t06",
+      "scene": "news",
+      "slice": "long",
+      "original": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+      "spoken": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+      "reference": "今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+        "normalized_asr": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 3,
+          "I": 0,
+          "N": 26
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 23
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+        "normalized_asr": "今天上午有小雨放学时雨会慢慢停下来路上记得小心",
+        "sim": 0.71,
+        "raw_counts": {
+          "S": 0,
+          "D": 3,
+          "I": 0,
+          "N": 26
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 23
+        }
+      },
+      "delta": -0.040000000000000036,
+      "flags": [
+        "base:format_only",
+        "trial:format_only",
+        "sim_down"
+      ]
+    },
+    {
+      "id": "t07",
+      "scene": "comfort",
+      "slice": "long",
+      "original": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+      "spoken": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+      "reference": "没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "没关系慢慢说我在这里听你讲我们可以从第一件事说起",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "没关系慢慢说我在这里听你讲我们可以从第一件事说起",
+        "normalized_asr": "没关系慢慢说我在这里听你讲我们可以从第一件事说起",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 4,
+          "I": 0,
+          "N": 28
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 24
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "没关系慢慢说我在这听你讲我们可以从第一件事说起",
+        "normalized_asr": "没关系慢慢说我在这听你讲我们可以从第一件事说起",
+        "sim": 0.6800000000000002,
+        "raw_counts": {
+          "S": 0,
+          "D": 5,
+          "I": 0,
+          "N": 28
+        },
+        "counts": {
+          "S": 0,
+          "D": 1,
+          "I": 0,
+          "N": 24
+        }
+      },
+      "delta": -0.06999999999999984,
+      "flags": [
+        "base:format_only",
+        "trial:transcript_diff",
+        "sim_down"
+      ]
+    },
+    {
+      "id": "t08",
+      "scene": "science",
+      "slice": "long",
+      "original": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+      "spoken": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+      "reference": "月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。",
+      "eval_ref_id": "demo-ref",
+      "condition_id": "demo-voice",
+      "normalized_reference": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+      "base": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+        "normalized_asr": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+        "sim": 0.75,
+        "raw_counts": {
+          "S": 0,
+          "D": 3,
+          "I": 0,
+          "N": 31
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 28
+        }
+      },
+      "trial": {
+        "error": null,
+        "audio": null,
+        "raw_asr": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+        "normalized_asr": "月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化",
+        "sim": 0.76,
+        "raw_counts": {
+          "S": 0,
+          "D": 3,
+          "I": 0,
+          "N": 31
+        },
+        "counts": {
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 28
+        }
+      },
+      "delta": 0.010000000000000009,
+      "flags": [
+        "base:format_only",
+        "trial:format_only"
+      ]
+    }
+  ]
+}

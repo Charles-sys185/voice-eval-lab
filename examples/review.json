@@ -1,0 +1,93 @@
+[
+  {
+    "id": "t01",
+    "hints": [
+      "base:format_only",
+      "trial:format_only"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t02",
+    "hints": [
+      "base:format_only"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t03",
+    "hints": [
+      "base:transcript_diff",
+      "trial:format_only",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t04",
+    "hints": [
+      "base:format_only",
+      "trial:transcript_diff"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t05",
+    "hints": [
+      "base:format_only",
+      "trial:transcript_diff",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t06",
+    "hints": [
+      "base:format_only",
+      "trial:format_only",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t07",
+    "hints": [
+      "base:format_only",
+      "trial:transcript_diff",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  },
+  {
+    "id": "t08",
+    "hints": [
+      "base:format_only",
+      "trial:format_only"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "retest": null
+  }
+]

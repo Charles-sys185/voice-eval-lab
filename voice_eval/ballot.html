@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>盲听记录 · Voice Eval Lab</title>
+<style>body{max-width:880px;margin:auto;padding:4%;background:#f2f5f1;color:#173d43;font:16px/1.6 system-ui}article{background:white;border:1px solid #d8e2e0;padding:4%;margin:18px 0;border-radius:14px}label{display:inline-grid;margin:8px 16px 8px 0;gap:5px;font-weight:600}audio{max-width:65vw}select,input,button{background:white;border:1px solid #bfccca;padding:9px;border-radius:6px;font:inherit}input{box-sizing:border-box;width:100%}button{background:#006758;color:white;padding:10px 24px;cursor:pointer}small{color:#356864;letter-spacing:2px}</style>
+<small>VOICE EVAL LAB　/　LISTENING</small><h1>听完一句，再做判断</h1><p>INSTRUCTION</p><p>只记录实际听到的现象。请保持耳机、音量和环境一致。评完后导出文件，刷新将清空本次填写。</p><form>CARDS<button>导出本次听评</button></form>
+<script>
+document.querySelector('form').onsubmit=e=>{
+e.preventDefault();const answers={};
+for(const card of document.querySelectorAll('article')){
+ const a={note:card.querySelector('input').value.trim()};
+ for(const s of card.querySelectorAll('select')){
+   if(['NA','1','2','3'].includes(s.value)&&!a.note){card.querySelector('input').focus();alert('请补充问题时间点或无法判定的原因。');return}
+   a[s.name]=s.value
+ }answers[card.dataset.k]=a
+}
+const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({packet:'PACKET_ID',answers})],{type:'application/json'}));link.download='votes.json';link.click()
+}
+</script></html>
