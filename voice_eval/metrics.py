@@ -40,12 +40,24 @@ def cer(counts):
     return sum(total[k] for k in 'SDI')/total['N'] if total['N'] else None
 
 
-def cosine(a,b):
-    if not a or len(a)!=len(b) or any(type(x) not in (float,int) or not math.isfinite(x) for x in a+b):
+def vector_norm(vector):
+    if not isinstance(vector, list) or not vector:
         raise ValueError("invalid embedding")
-    na,nb=math.hypot(*a),math.hypot(*b)
-    if not na or not nb:
-        raise ValueError("zero norm")
+    try:
+        if any(type(x) not in (float, int) or not math.isfinite(x) for x in vector):
+            raise ValueError("invalid embedding")
+        norm = math.hypot(*vector)
+    except OverflowError as exc:
+        raise ValueError("embedding exceeds floating-point range") from exc
+    if not norm or not math.isfinite(norm):
+        raise ValueError("invalid embedding norm")
+    return norm
+
+
+def cosine(a,b):
+    na,nb=vector_norm(a),vector_norm(b)
+    if len(a) != len(b):
+        raise ValueError("embedding dimension mismatch")
     return math.fsum((x/na)*(y/nb) for x,y in zip(a,b))
 
 

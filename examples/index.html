@@ -1,16 +1,60 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Voice Eval Lab</title>
-    <style>body{max-width:1060px;margin:4% auto;padding:0 4%;font:16px/1.65 system-ui;background:#f5f7f6;color:#102e40}b{color:#126654;letter-spacing:1px}h1{font-size:clamp(24px,4vw,40px);margin:9px 0}section{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}article{border-top:4px solid #088572;background:white;padding:22px}h2{font:600 36px monospace;margin:10px 0}p,td:last-child{color:#46616a}table{border-collapse:collapse;background:white;width:100%;font-size:14px}td,th{padding:12px;text-align:left;border-bottom:1px solid #d6e0dc}div{overflow:auto}code{overflow-wrap:anywhere}</style><b>VOICE EVAL LAB　 /　 合成指标样例 · 仅验证统计逻辑</b><h1>按文本分组检查版本变化</h1>
-    <p>同文配对 8 组　·　声纹有效 8 组　·　转写有效 8 组　·　差值为候选减基线</p>
-    <section><article>long　·　4 对有效声纹
-        <h2>-0.0400</h2>Δ SIM　·　下降 3 对<p>探索性 95% 区间　-0.0650 / -0.0075</p></article><article>short　·　4 对有效声纹
-        <h2>+0.0425</h2>Δ SIM　·　下降 1 对<p>探索性 95% 区间　+0.0100 / +0.0750</p></article></section><h3>整批字错率</h3><p>基线 0.87%　候选 3.48%　按参考总字符数加权。转写差异需回听确认。</p>
-    <div><table><tr><th>编号</th><th>实际输入</th><th>Δ SIM</th><th>复核线索</th></tr><tr><td>t01</td><td>早上好！</td><td>+0.0700</td>
-        <td>base:format_only, trial:format_only</td></tr><tr><td>t02</td><td>明天早上八点见。</td><td>+0.0300</td>
-        <td>base:format_only</td></tr><tr><td>t03</td><td>一两个苹果。</td><td>-0.0100</td>
-        <td>base:transcript_diff, trial:format_only, sim_down</td></tr><tr><td>t04</td><td>先不要关灯。</td><td>+0.0800</td>
-        <td>base:format_only, trial:transcript_diff</td></tr><tr><td>t05</td><td>雨停了，小鹿打开窗户，看见云层后面有一道彩虹。</td><td>-0.0600</td>
-        <td>base:format_only, trial:transcript_diff, sim_down</td></tr><tr><td>t06</td><td>今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。</td><td>-0.0400</td>
-        <td>base:format_only, trial:format_only, sim_down</td></tr><tr><td>t07</td><td>没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。</td><td>-0.0700</td>
-        <td>base:format_only, trial:transcript_diff, sim_down</td></tr><tr><td>t08</td><td>月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。</td><td>+0.0100</td>
-        <td>base:format_only, trial:format_only</td></tr></table></div>
-    <p>区间按文本配对重采样 2,000 次。样例向量为手工构造，请勿据此排名模型。未观测记为 —。</p><code>SHA256 367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2</code></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>TTS 配对评测报告 | Voice Eval Lab</title>
+    <style>
+    *{box-sizing:border-box}body{max-width:1190px;margin:auto;padding:28px 4%;background:#f4f6f9;color:#182e46;font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+    header,h2,section{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    header{color:#146957;font-weight:700;font-size:13px;letter-spacing:1px}h1{font-size:clamp(23px,4vw,31px);margin:12px 0 5px}
+    h2{font-size:19px;margin:25px 0 10px}small,p,summary~div{font-weight:400;font-size:13px;color:#506179;letter-spacing:0}
+    p{margin:0 0 16px;overflow-wrap:anywhere}section,.panel{border:1px solid #d9e1eb;border-radius:8px;background:white}
+    section{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#172f4b;color:#dce8f5;padding:18px 0}
+    article{padding:0 7%;font-size:14px}article+article{border-left:1px solid #48617a}
+    b{display:block;font-size:28px;line-height:1.5;color:white;font-weight:600}article small{color:#cbdbed}
+    .panel{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;min-width:780px}
+    td,th{padding:11px 15px}thead{color:#4a617b;background:#ebf0f6}tbody tr+tr{border-top:1px solid #e3e9ef}
+    .axis{width:26%;text-align:center}.plot{height:23px;position:relative;background:linear-gradient(to right,#f5f7fa 49.7%,#8f9fb1 49.7% 50.3%,#f5f7fa 50.3%)}
+    i{position:absolute;top:5px;height:13px;background:currentColor}
+    .positive{color:#007563;font-weight:650}.negative{color:#b04720;font-weight:650}
+    summary{cursor:pointer;overflow-wrap:anywhere}summary~div{max-width:400px;margin-top:6px;overflow-wrap:anywhere}
+    footer{padding:15px 0}code{overflow-wrap:anywhere}details[open]{min-width:240px}
+    @media(max-width:720px){body{padding:18px 4%}section{grid-template-columns:1fr 1fr;row-gap:14px}b{font-size:23px}article:nth-child(3){border:0}article small{font-size:12px}}
+    </style><header>VOICE EVAL LAB <small>模拟数据 · 人工构造的转写与向量</small></header>
+    <main><h1>TTS 版本配对评测</h1>
+    <p>基线　demo-a　　 候选　demo-b　　 转写有效　8 / 8　　 声纹有效　8 / 8</p>
+    <section><article>配对样本<b>8 组</b><small>合成成功　8 / 8</small></article><article>基线 CER<b>0.87%</b><small>原始转写　13.64%</small></article><article>候选 CER<b>3.48%</b><small>原始转写　15.15%</small></article><article>平均 ΔSIM<b>+0.0013</b><small>相似度下降　4 / 8 组</small></article></section>
+    <h2>分组声纹相似度 <small>ΔSIM = 候选 − 基线　·　按有效样本对等权平均</small></h2>
+    <div class="panel"><table><thead><tr><th>分组</th><th>有效 / 总数</th><th class="axis">下降　←　0　→　上升</th><th>平均 ΔSIM</th><th>95% 区间</th><th>下降组数</th></tr></thead><tbody><tr><th scope="row">long</th>
+    <td>4 / 4</td>
+    <td><div class="plot"><i class="negative" style="left:6.706%;width:43.294%"></i></div></td>
+    <td class="negative">-0.0400</td><td>-0.0650 ～ -0.0075</td><td>3</td></tr><tr><th scope="row">short</th>
+    <td>4 / 4</td>
+    <td><div class="plot"><i class="positive" style="left:50.000%;width:46.000%"></i></div></td>
+    <td class="positive">+0.0425</td><td>+0.0100 ～ +0.0750</td><td>1</td></tr></tbody></table></div>
+    <h2>逐条复核 <small>展开文本可查看参考读法、双侧转写及编辑错误数</small></h2>
+    <div class="panel"><table><thead><tr><th>ID</th><th>分组</th><th>合成输入</th><th>ΔSIM</th><th>复核原因</th></tr></thead><tbody><tr><td>t01</td><td>short</td>
+    <td><details><summary>早上好！</summary>
+    <div>参考　早上好！</div><div>基线　早上好　S/D/I = 0/0/0　CER 0.00%</div><div>候选　早上好　S/D/I = 0/0/0　CER 0.00%</div></details></td>
+    <td>+0.0700</td><td>基线仅格式差异 · 候选仅格式差异</td></tr><tr><td>t02</td><td>short</td>
+    <td><details><summary>明天早上八点见。</summary>
+    <div>参考　明天早上八点见。</div><div>基线　明天早上八点见　S/D/I = 0/0/0　CER 0.00%</div><div>候选　明天早上八点见。　S/D/I = 0/0/0　CER 0.00%</div></details></td>
+    <td>+0.0300</td><td>基线仅格式差异</td></tr><tr><td>t03</td><td>short</td>
+    <td><details><summary>一两个苹果。</summary>
+    <div>参考　一两个苹果。</div><div>基线　一个苹果　S/D/I = 0/1/0　CER 20.00%</div><div>候选　一两个苹果　S/D/I = 0/0/0　CER 0.00%</div></details></td>
+    <td>-0.0100</td><td>基线转写差异 · 候选仅格式差异 · 相似度下降</td></tr><tr><td>t04</td><td>short</td>
+    <td><details><summary>先不要关灯。</summary>
+    <div>参考　先不要关灯。</div><div>基线　先不要关灯　S/D/I = 0/0/0　CER 0.00%</div><div>候选　先要关灯　S/D/I = 0/1/0　CER 20.00%</div></details></td>
+    <td>+0.0800</td><td>基线仅格式差异 · 候选转写差异</td></tr><tr><td>t05</td><td>long</td>
+    <td><details><summary>雨停了，小鹿打开窗户，看见云层后面有一道彩虹。</summary>
+    <div>参考　雨停了，小鹿打开窗户，看见云层后面有一道彩虹。</div><div>基线　雨停了小鹿打开窗户看见云层后面有一道彩虹　S/D/I = 0/0/0　CER 0.00%</div><div>候选　雨停了小鹿打开窗户看见云层后面有彩虹　S/D/I = 0/2/0　CER 10.00%</div></details></td>
+    <td>-0.0600</td><td>基线仅格式差异 · 候选转写差异 · 相似度下降</td></tr><tr><td>t06</td><td>long</td>
+    <td><details><summary>今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。</summary>
+    <div>参考　今天上午有小雨，放学时雨会慢慢停下来，路上记得小心。</div><div>基线　今天上午有小雨放学时雨会慢慢停下来路上记得小心　S/D/I = 0/0/0　CER 0.00%</div><div>候选　今天上午有小雨放学时雨会慢慢停下来路上记得小心　S/D/I = 0/0/0　CER 0.00%</div></details></td>
+    <td>-0.0400</td><td>基线仅格式差异 · 候选仅格式差异 · 相似度下降</td></tr><tr><td>t07</td><td>long</td>
+    <td><details><summary>没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。</summary>
+    <div>参考　没关系，慢慢说，我在这里听你讲。我们可以从第一件事说起。</div><div>基线　没关系慢慢说我在这里听你讲我们可以从第一件事说起　S/D/I = 0/0/0　CER 0.00%</div><div>候选　没关系慢慢说我在这听你讲我们可以从第一件事说起　S/D/I = 0/1/0　CER 4.17%</div></details></td>
+    <td>-0.0700</td><td>基线仅格式差异 · 候选转写差异 · 相似度下降</td></tr><tr><td>t08</td><td>long</td>
+    <td><details><summary>月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。</summary>
+    <div>参考　月亮绕着地球转，地球绕着太阳转，我们每天看到的月亮形状会变化。</div><div>基线　月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化　S/D/I = 0/0/0　CER 0.00%</div><div>候选　月亮绕着地球转地球绕着太阳转我们每天看到的月亮形状会变化　S/D/I = 0/0/0　CER 0.00%</div></details></td>
+    <td>+0.0100</td><td>基线仅格式差异 · 候选仅格式差异</td></tr></tbody></table></div>
+    <footer><p>字错率按参考字符总数加权。相似度区间采用样本对级百分位 Bootstrap，重采样 2,000 次，仅作探索分析。缺测以 — 表示。</p>
+    <p>ASR　fixture　·　声纹编码器　fixture-2d　·　归一化　conservative-v1</p>
+    <small>输入清单 SHA-256　<code>367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2</code></small></footer></main></html>

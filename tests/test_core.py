@@ -1,8 +1,10 @@
+import json
 import tempfile
 import unittest
 import wave
 from pathlib import Path
 from voice_eval.example import example,dump
+from voice_eval.assemble import assemble
 from voice_eval.core import evaluate,validate,local_audio,inspect_audio,digest
 from voice_eval.listening import packet,aggregate,DIMS
 from voice_eval.metrics import normalize,alignment,cer,cosine,paired_ci
@@ -31,7 +33,7 @@ class Lab(unittest.TestCase):
 
     def test_vectors(self):
         self.assertEqual(cosine([3,0],[2,0]),1.)
-        for v in [[0,0],[1],[float('nan'),2]]:
+        for v in [None,[0,0],[1],[float('nan'),2]]:
             with self.assertRaises(ValueError): cosine([1,2],v)
 
     def test_signed_change(self):
@@ -46,6 +48,19 @@ class Lab(unittest.TestCase):
             p=example()
             p['pairs'][0]['base'][field]='changed'
             with self.assertRaises(ValueError): validate(p)
+        data = example()
+        items = data.pop("pairs")
+        dump(self.root / "protocol.json", data)
+        for side in ("base", "trial"):
+            rows = [dict(id=row["id"], **row.pop(side)) for row in reversed(items)]
+            (self.root / f"{side}.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf8")
+        path = self.root / "items.jsonl"
+        path.write_text("\n".join(map(json.dumps, items)), encoding="utf8")
+        self.assertEqual(assemble(self.root), example())
+        for bad in (items[:-1], items + [items[0]]):
+            path.write_text("\n".join(map(json.dumps, bad)), encoding="utf8")
+            with self.assertRaises(ValueError):
+                assemble(self.root)
 
     def test_duplicate(self):
         self.doc['pairs']*=2
@@ -110,3 +125,72 @@ class Lab(unittest.TestCase):
         for i,(uid,order) in b[0]['items'].items():
             if uid!='t01': b[1]['answers'][i]['fluency']='NA'
         self.assertAlmostEqual(aggregate([a,b])['dimensions']['fluency']['rates']['base'],.0625)
+
+    def test_reference_identity(self):
+        self.doc["pairs"][0]["speaker_ref"] = [-1, 0]
+        with self.assertRaisesRegex(ValueError, "conflicting vectors"):
+            self.run_lab()
+
+    def test_batch_embedding_dimensions(self):
+        item = self.doc["pairs"][0]
+        item["speaker_ref"] = [1, 0, 0]
+        item["eval_ref_id"] = "new-reference"
+        for key in ("base", "trial"):
+            item[key]["eval_ref_id"] = "new-reference"
+            item[key]["embedding"].append(0)
+        with self.assertRaisesRegex(ValueError, "dimension"):
+            self.run_lab()
+
+    def test_protocol_types_and_versions(self):
+        for key, value in (("schema", True), ("schema", 1.0), ("base_id", " demo-a"),
+                           ("speaker_version", "not-measured"), ("asr_version", "not-measured")):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                validate(dict(self.doc, **{key: value}))
+        for item in self.doc["pairs"]:
+            item["speaker_ref"] = None
+            for side in ("base", "trial"):
+                item[side].update(asr=None, embedding=None)
+        validate(dict(self.doc, asr_version="not-measured", speaker_version="not-measured"))
+
+    def test_failed_generation_requires_text(self):
+        for reason in (504, " ", None, {"code": "timeout"}):
+            self.doc["pairs"][0]["base"].update(status="failed", reason=reason)
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, "reason"):
+                self.run_lab()
+
+    def test_modified_key(self):
+        self.audio()
+        key, vote = self.votes("ab", "judge", "trial")
+        self.assertEqual(aggregate([(key, vote)])["dimensions"]["content"]["rates"]["trial"], 1)
+        key["items"]["1"][1].reverse()
+        with self.assertRaisesRegex(ValueError, "modified listening key"):
+            aggregate([(key, vote)])
+
+    def test_numeric_disjoint_coverage(self):
+        self.doc["pairs"] = self.doc["pairs"][:2]
+        self.audio()
+        key, vote = self.votes("numeric", "judge", "5")
+        for index, (uid, order) in key["items"].items():
+            vote["answers"][index]["clarity"] = {
+                ("t01", "base"): "5", ("t02", "trial"): "1",
+            }.get((uid, order[0]), "NA")
+        result = aggregate([(key, vote)])["dimensions"]["clarity"]
+        self.assertEqual((result["base"]["score"], result["trial"]["score"]), (5, 1))
+        self.assertEqual(result["paired"], {
+            "covered": 0, "pairs": 2, "base": None, "trial": None, "delta": None,
+        })
+
+    def test_numeric_partial_coverage(self):
+        self.doc["pairs"] = self.doc["pairs"][:2]
+        self.audio()
+        key, vote = self.votes("numeric", "judge", "4")
+        for index, (uid, order) in key["items"].items():
+            if order[0] == "trial":
+                vote["answers"][index]["content"] = "NA" if uid == "t01" else "3"
+            elif uid == "t01":
+                vote["answers"][index]["content"] = "1"
+        result = aggregate([(key, vote)])["dimensions"]["content"]
+        self.assertEqual(result["base"]["score"], 2.5)
+        self.assertEqual(result["paired"], {
+            "covered": 1, "pairs": 2, "base": 4, "trial": 3, "delta": -1,
+        })

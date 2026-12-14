@@ -1,0 +1,2 @@
+{"id": "t04", "spoken": "先不要关灯。", "condition_id": "demo-voice", "eval_ref_id": "demo-ref", "status": "ok", "asr": "先不要关灯", "embedding": [0.75, 0.6614378277661477]}
+{"id": "t05", "spoken": "雨停了，小鹿打开窗户，看见云层后面有一道彩虹。", "condition_id": "demo-voice", "eval_ref_id": "demo-ref", "status": "ok", "asr": "雨停了小鹿打开窗户看见云层后面有一道彩虹", "embedding": [0.75, 0.6614378277661477]}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "mode": "fixture",
+  "base_id": "demo-a",
+  "trial_id": "demo-b",
+  "asr_version": "fixture",
+  "speaker_version": "fixture-2d",
+  "normalization": "conservative-v1"
+}
