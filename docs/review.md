@@ -50,4 +50,45 @@
 4. 对 SIM 下降的长播报，分别回听首段、中段和末段，核查截断及音色漂移。全句相似度无法定位具体退化时段。
 5. 复测原始失败样本、相邻场景和独立保留集，另对未触发标记的样本随机抽查。比较修复前后有效覆盖率及新增异常。
 
-将 `review.json` 另存后填写 `owner`（责任人）、`decision`（结论）、`evidence`（时间段与证据）、`retest`（复测批次与结果）。工具生成初始清单，复核和发布决策由评测负责人完成。
+## 5. 生成回归集与核验复测结果
+
+将 `score` 输出的 `review.json` 另存为 `reviewed.json`。每行对应一个样本对，以最影响业务的主要问题作为归因。其他问题可在证据中补充。保留全部触发标记的样本，暂未处理时将 `decision` 保持为 JSON 的 `null`。
+
+| 字段 | 填写要求 |
+|---|---|
+| `id`、`hints`、`manifest_sha256` | 保留原始值。若补充未触发标记的随机抽检样本，使用该批次的摘要、实际样本 ID 和空数组 `[]` |
+| `owner`、`evidence` | 已判样本必填。使用匿名复核员编号，说明基线或候选、时间段、原句及实际听感，必要时记录证据文件的摘要 |
+| `decision` | `tts` 合成缺陷、`asr` 转写偏差、`reference` 参考读法问题、`pipeline` 流程故障、`clear` 无异常、`uncertain` 证据不足 |
+| `criterion` | 合成缺陷必填，描述下次复测可直接核实的条件，如“否定词发音完整” |
+| `retest` | 首次归因时为 `null`，复测后填写下述对象，仅适用于 `tts` |
+
+以下命令使用[模拟复核记录](../examples/reviewed.json)。每次调用指定新的输出目录，保留各轮记录。
+
+```bash
+python -m voice_eval review examples/pairs.json examples/reviewed.json --out build/triage
+```
+
+在 8 对样本中，模拟结论为 1 对合成缺陷、1 对转写偏差、1 对无异常，另有 5 对未处理。`summary.json` 保留全部记录和清单摘要。`items.jsonl` 仅导出已确认合成缺陷的**原始输入**，不包含旧系统的推理输出。没有这类缺陷时不生成该文件。抽检样本也可以进入回归集，因此 `counts` 合计数可能大于 `flagged`。这些计数描述复核进度，不能用于推算整批缺陷率。
+
+### 在新版本上复测
+
+1. 将导出的 `items.jsonl` 作为[下一批推理的题集](input.md)，生成新的 `pairs.json`。保留模式、基线 ID、计分模型和归一化版本，更新候选 ID。复测清单必须包含全部已确认合成缺陷，允许额外加入正常样本。请另行核对上游实际使用的生成参数与参考音频。
+2. 对新批次运行 `score`，按原验收条件复听。将原复核文件复制为 `checked.json`。对于已复测的合成缺陷，在对应行填入下列 `retest` 对象。摘要取自新报告 `metrics.json` 的 `manifest_sha256`。未完成复核时保留 `null`。
+
+```json
+{
+  "manifest_sha256": "<新清单的 SHA-256>",
+  "result": "passed",
+  "evidence": "示例：候选第 0.3 至 0.6 秒的否定词清晰可辨，复核员 r02。"
+}
+```
+
+3. 运行下列命令。第一个参数仍是原始清单，`--rerun` 指向新清单。
+
+```bash
+python -m voice_eval review original/pairs.json checked.json --rerun rerun/pairs.json --out build/verified
+```
+
+查看 `summary.json` 的 `regression`。状态包括待复核 `pending`、通过 `passed`、失败 `failed`、无法确认 `inconclusive`。自动化核验会拒绝跨批次记录、遗漏样本、输入变化和候选合成失败却填通过的记录。复测标记 `rerun_hints` 仅供排查，工具不会根据转写或相似度自动判定修复。原有问题保留在回归集，用于后续再测。
+
+旧版模板未绑定摘要时，应对归档的原始输入重新执行 `score` 后按 ID 复核迁移。文件摘要仅用于核对批次，不能证明复核人的身份或判断正确性。

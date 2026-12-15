@@ -1,0 +1,109 @@
+[
+  {
+    "id": "t01",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only",
+      "trial:format_only"
+    ],
+    "owner": "demo-r01",
+    "decision": "clear",
+    "evidence": "模拟复核：两侧规范化文本相同，仅标点有差异。",
+    "criterion": null,
+    "retest": null
+  },
+  {
+    "id": "t02",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "criterion": null,
+    "retest": null
+  },
+  {
+    "id": "t03",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:transcript_diff",
+      "trial:format_only",
+      "sim_down"
+    ],
+    "owner": "demo-r01",
+    "decision": "asr",
+    "evidence": "模拟复核：假设基线语音保留了「两」，转写漏字。",
+    "criterion": null,
+    "retest": null
+  },
+  {
+    "id": "t04",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only",
+      "trial:transcript_diff"
+    ],
+    "owner": "demo-r01",
+    "decision": "tts",
+    "evidence": "模拟复核：假设候选语音漏读了「不」，与试验设置的转写一致。",
+    "criterion": "同文同参考复测，整句「先不要关灯」的否定词清晰可辨且无漏读。",
+    "retest": null
+  },
+  {
+    "id": "t05",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only",
+      "trial:transcript_diff",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "criterion": null,
+    "retest": null
+  },
+  {
+    "id": "t06",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only",
+      "trial:format_only",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "criterion": null,
+    "retest": null
+  },
+  {
+    "id": "t07",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only",
+      "trial:transcript_diff",
+      "sim_down"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "criterion": null,
+    "retest": null
+  },
+  {
+    "id": "t08",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
+    "hints": [
+      "base:format_only",
+      "trial:format_only"
+    ],
+    "owner": null,
+    "decision": null,
+    "evidence": null,
+    "criterion": null,
+    "retest": null
+  }
+]

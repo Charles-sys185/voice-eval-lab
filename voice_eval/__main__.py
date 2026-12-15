@@ -6,15 +6,19 @@ from .core import evaluate
 from .example import example, dump
 from .listening import packet,aggregate
 from .report import write
+from .review import reconcile
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
-    for name in ["demo","score","listen","tally","check"]:
+    for name in ["demo","score","listen","tally","check","review"]:
         c=sub.add_parser(name)
-        if name in ("score","listen"):
+        if name in ("score","listen","review"):
             c.add_argument("manifest",type=Path)
+        if name == "review":
+            c.add_argument("decisions", type=Path, help="annotated copy of review.json")
+            c.add_argument("--rerun", type=Path, help="new pairs.json for regression verification")
         if name=="check":
             c.add_argument("files",type=Path,nargs=2)
         else:
@@ -26,6 +30,13 @@ def main():
         if name=="tally":
             c.add_argument("folders",nargs='+',type=Path)
     a=p.parse_args()
+    if a.cmd == "review":
+        try:
+            summary = reconcile(a.manifest, a.decisions, a.out, a.rerun)
+        except (ValueError, OSError) as exc:
+            p.error(str(exc))
+        print(a.out / "summary.json", summary["counts"])
+        return
     if a.cmd=='check':
         if a.files[0].read_bytes()!=a.files[1].read_bytes():
             raise SystemExit('reports differ')

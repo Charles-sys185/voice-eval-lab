@@ -35,6 +35,18 @@ Each numeric dimension reports per-system means and a separate `paired` block. T
 
 With both WAV files available for every pair, run `python -m voice_eval listen pairs.json --mode ab --judge r01 --out build/r01`. Use a fresh anonymous reviewer code and directory per assignment. Distribute only listen.html, which contains the audio. Store the returned votes.json alongside key.private.json and run `python -m voice_eval tally build/r01 --out build/preference.json`. Supply additional reviewer directories before the output flag to aggregate multiple submissions from the same manifest and mode.
 
+### Review and regression
+
+Copy `review.json` before editing. Preserve every flagged ID, its original hints and the manifest digest. Additional unflagged controls may be included with empty hints. Each decision requires an anonymous owner and evidence. Use `tts` for confirmed synthesis issues, `asr` for transcription errors, `reference` for scoring targets, `pipeline` for processing faults, `clear` for dismissed alerts and `uncertain` for inconclusive evidence. Leave unreviewed decisions null.
+
+```bash
+python -m voice_eval review examples/pairs.json examples/reviewed.json --out build/triage
+```
+
+The synthetic example exports one regression item (t04). `summary.json` includes all decisions and their provenance. Only confirmed TTS issues enter `items.jsonl`, each requiring a human-readable acceptance criterion. This file can be passed to the next inference job. It is absent if there are no confirmed TTS issues. Every run needs a fresh output directory.
+
+With `--rerun new/pairs.json`, retain the original manifest as the first argument. Keep the same mode, baseline, scoring protocol and regression inputs. Change the candidate ID. Supply a `retest` object on each rechecked TTS item with the new `manifest_sha256`, a `result` (`passed`, `failed`, `inconclusive`) and `evidence`. Even when all metric flags disappear, cases without a human verdict remain pending. See [review guidance](review.md) and [round-trip tests](../tests/test_review.py).
+
 ### Sources and scope
 
 [ITU-T P.808](https://www.itu.int/rec/T-REC-P.808-202106-I/en) motivates listening conditions and rater quality controls. These offline packets do not establish compliance. [Seed-TTS Eval](https://github.com/BytedanceSpeech/seed-tts-eval) and [Qwen3-TTS](https://arxiv.org/abs/2601.15621) illustrate the need to record ASR and speaker protocols. Scores across different encoders are not directly comparable. Dialogue turn-taking requires separate evaluation such as [Full-Duplex-Bench](https://arxiv.org/abs/2503.04721).

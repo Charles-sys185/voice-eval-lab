@@ -3,6 +3,7 @@ from html import escape as h
 
 from .example import dump
 from .metrics import cer
+from .review import template
 
 
 def fmt(value, pct=False):
@@ -52,10 +53,7 @@ def record(row):
 def write(out, result):
     out.mkdir(parents=True, exist_ok=True)
     dump(out / "metrics.json", result)
-    dump(out / "review.json", [
-        dict(id=r["id"], hints=r["flags"], owner=None, decision=None, evidence=None, retest=None)
-        for r in result["records"] if r["flags"]
-    ])
+    dump(out / "review.json", template(result))
     agg = result["all"]
     protocol = result["protocol"]
     label = {

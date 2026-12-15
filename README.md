@@ -1,12 +1,21 @@
 # Voice Eval Lab
 
-**语音合成版本评测工具**　·　Python 3.11 / 3.12　·　仅依赖标准库　·　[MIT](LICENSE)
+**语音合成版本对照与回归测试**　·　Python 3.11 / 3.12　·　仅依赖标准库　·　[MIT](LICENSE)
 
-用于比较同一批文本在两个 TTS 版本上的发音准确性、声纹相似度和主观听感。支持按样本 ID 合并推理结果，按场景或长度分组统计，并生成离线 A/B 盲评包。适用于模型微调、推理参数调整和文本前处理变更后的回归分析。
+Voice Eval Lab 按样本 ID 对齐两次 TTS 推理结果，比较字错率、声纹相似度和人工听感。系统保留合成失败和缺测记录，按场景或文本长度报告差异。复核人员可以将确认的合成缺陷导出为回归集，并核对下一版本的输入条件与复测证据。
+
+适合已有批量推理结果的模型评测团队。合成、ASR 转写和声纹提取由上游执行。仓库自带的转写与向量均为测试数据，离线示例无需模型或 API 密钥。
 
 [数据接入](docs/input.md) · [中文 CER 规则审计](docs/cer-audit.md) · [听评与回归规范](docs/review.md) · [English protocol](docs/protocol.md) · [输入样例](examples/pairs.json) · [逐条指标](examples/metrics.json) · [复核清单](examples/review.json)
 
-## 评测设计
+## 输入和产出
+
+| 评测任务 | 所需数据 | 命令与产出 |
+|---|---|---|
+| 比较两个模型版本 | 两份推理日志及共享题集，或一份成对清单 | `assemble`、`score` 生成分组报告、逐条指标和复核队列 |
+| 评估文本规则变更 | 固定的参考文本和 ASR 转写 | `cer_audit` 对照新旧规则下的编辑次数与参考字符数 |
+| 比较人工听感 | 配对 WAV 与文件摘要 | `listen`、`tally` 分发匿名听评包，汇总各维度偏好或评分 |
+| 验证已知缺陷是否修复 | 原始清单、复核结论、可选的新版本清单 | `review` 导出回归用例并核对复测记录 |
 
 每组样本共享实际合成文本、音色条件和声纹评估参考。工具分开计算两类客观指标，并保留各自的有效样本数。主观听评使用同一批次的音频，评审看不到系统名称和客观分数。
 
@@ -18,13 +27,12 @@ flowchart LR
   C --> E["本地 WAV<br/>哈希与格式校验"]
   D --> F["字错率与相似度<br/>分组差值与覆盖率"]
   E --> G["随机化盲评<br/>五维评分或成对偏好"]
-  F --> H["人工核对异常样本<br/>记录证据与回归条件"]
+  F --> H["人工核查<br/>区分合成、转写和参考问题"]
   G --> H
+  H --> I["导出确认的合成缺陷<br/>固定输入条件，复测新版本"]
 ```
 
-合成、ASR 和声纹编码由上游执行。仅有转写和向量即可运行客观评测，仅有 WAV 也可组织主观听评。两条路径可独立使用。
-
-## 复现实例
+## 复现示例
 
 ```bash
 git clone https://github.com/Charles-sys185/voice-eval-lab.git
@@ -33,7 +41,7 @@ python -m voice_eval score examples/pairs.json --out build/replay
 python -m voice_eval check examples/metrics.json build/replay/metrics.json
 ```
 
-打开 `build/replay/index.html` 查看报告。仓库中的 8 组转写和二维向量为人工构造的测试数据，用于验证统计实现。以此为例，**整体平均相似度变化接近零，但两个分组的变化方向相反**。
+最后一条命令按字节比对指标文件。打开 `build/replay/index.html` 查看分组统计，展开单条文本核查转写。下面 8 对人工构造的记录演示了一个常见的汇总问题。短回复与长播报的声纹相似度向相反方向变化，整体均值接近零。
 
 | 文本分组 | 有效配对 | 平均 ΔSIM | SIM 下降 | 基线 CER | 候选 CER |
 |:---|---:|---:|---:|---:|---:|
@@ -50,6 +58,16 @@ python -m voice_eval check examples/metrics.json build/replay/metrics.json
 
 </details>
 
+### 从异常记录到下一轮回归
+
+`score` 输出的 `review.json` 保留样本 ID、触发原因和输入清单摘要。将它另存一份，回听后填写结论与证据。以下[模拟复核记录](examples/reviewed.json)假设 t04 经复核确实漏读了否定词，演示如何导出回归用例。示例没有录音，所有判断均为流程测试所设。
+
+```bash
+python -m voice_eval review examples/pairs.json examples/reviewed.json --out build/reviewed
+```
+
+检查 `build/reviewed/summary.json` 中的归因计数和复测状态。`items.jsonl` 只包含 t04 的固定输入，可直接交给下一轮推理。其余待核项和转写问题保留在汇总中。复测时添加 `--rerun` 校验新清单。即使字错率降到零，缺少复测结论的记录仍保持待核状态。[复核字段与复测命令](docs/review.md#5-生成回归集与核验复测结果)
+
 ## 接入已有评测流水线
 
 已有成对数据时，直接使用 `score`。若两个系统分别导出 JSONL，按[字段规范](docs/input.md)准备 `protocol.json`、`items.jsonl`、`base.jsonl` 和 `trial.jsonl`。以下命令使用[最小导入样例](examples/import)演示乱序合并与单侧合成失败。
@@ -65,7 +83,7 @@ python -m voice_eval score build/run01/pairs.json --out build/run01/report
 | `pairs.json` | 按评测集顺序配对后的输入。重复、缺失或额外 ID 会中止合并 |
 | `report/metrics.json` | 协议、输入 SHA-256、全量和分组统计、逐条原始及归一化转写、编辑错误、声纹相似度 |
 | `report/index.html` | 可离线查看的版本对比报告，支持展开单条文本核对两侧转写 |
-| `report/review.json` | 包含异常原因的复核模板，可填写责任人、判定、证据及重测记录 |
+| `report/review.json` | 绑定输入摘要的复核模板，可填写责任人、归因、证据、验收条件及复测记录 |
 
 每次评测使用独立目录。重复运行 `score` 会覆盖报告目录中的三个文件，人工复核记录应另存。
 
@@ -115,6 +133,6 @@ python -m voice_eval demo --out build/demo
 python -m voice_eval check examples/metrics.json build/demo/metrics.json
 ```
 
-[配对校验](voice_eval/core.py) · [指标实现](voice_eval/metrics.py) · [随机化与听评聚合](voice_eval/listening.py) · [回归测试](tests/test_core.py) · [贡献指南](CONTRIBUTING.md)
+[配对校验](voice_eval/core.py) · [指标实现](voice_eval/metrics.py) · [随机化与听评聚合](voice_eval/listening.py) · [复核与回归](voice_eval/review.py) · [测试](tests) · [贡献指南](CONTRIBUTING.md)
 
 本项目由作者使用 AI 编程工具辅助开发。仓库只包含自编测试数据。处理与分发音频前需确认数据和声音使用授权，外部模型及语料遵循各自许可。

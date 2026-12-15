@@ -1,6 +1,7 @@
 [
   {
     "id": "t01",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only",
       "trial:format_only"
@@ -8,20 +9,24 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t02",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only"
     ],
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t03",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:transcript_diff",
       "trial:format_only",
@@ -30,10 +35,12 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t04",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only",
       "trial:transcript_diff"
@@ -41,10 +48,12 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t05",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only",
       "trial:transcript_diff",
@@ -53,10 +62,12 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t06",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only",
       "trial:format_only",
@@ -65,10 +76,12 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t07",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only",
       "trial:transcript_diff",
@@ -77,10 +90,12 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   },
   {
     "id": "t08",
+    "manifest_sha256": "367bb432ef453de6867d58711724287a5a2b5723ec1d366a76936412481619d2",
     "hints": [
       "base:format_only",
       "trial:format_only"
@@ -88,6 +103,7 @@
     "owner": null,
     "decision": null,
     "evidence": null,
+    "criterion": null,
     "retest": null
   }
 ]
