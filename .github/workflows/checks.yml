@@ -17,3 +17,5 @@ jobs:
       - run: python -m voice_eval demo --out build/demo
       - run: python -m voice_eval score build/demo/pairs.json --out build/replay
       - run: python -m voice_eval check build/demo/metrics.json build/replay/metrics.json
+      - run: python -m voice_eval.cer_audit examples/cer-audit/fixed.jsonl --origin authored --out build/cer-audit.json
+      - run: python -m voice_eval check examples/cer-audit/expected.json build/cer-audit.json

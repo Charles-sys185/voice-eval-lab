@@ -1,0 +1,14 @@
+{"id":"clock","reference":"请在09:05提示我浇花。","asr":"请在九点零五分提示我浇花"}
+{"id":"duration","reference":"散步还剩15分钟。","asr":"散步还剩十五分钟"}
+{"id":"volume","reference":"倒入0.75升清水。","asr":"倒入零点七五升清水"}
+{"id":"temperature","reference":"目标温度为6℃。","asr":"目标温度为六摄氏度"}
+{"id":"negation","reference":"请勿在傍晚启动清扫。","asr":"请在傍晚启动清扫"}
+{"id":"wrong-minute","reference":"请在16:03提醒我带伞。","asr":"请在十六点三十分提醒我带伞"}
+{"id":"wrong-unit","reference":"背包限重8kg。","asr":"背包限重八克"}
+{"id":"approximate","reference":"准备两三张贴纸。","asr":"准备23张贴纸"}
+{"id":"precision","reference":"样品净重1.20千克。","asr":"样品净重一点二千克"}
+{"id":"denominator","reference":"等候35分钟。","asr":"等候36分钟"}
+{"id":"truncated","reference":"建议预热34分钟。","asr":"建议预热3分钟"}
+{"id":"identifier","reference":"储物柜编号是07。","asr":"储物柜编号是七"}
+{"id":"score","reference":"比赛比分为12:15。","asr":"比赛比分为十二点十五分"}
+{"id":"control","reference":"先检查门锁！","asr":"先检查门锁"}

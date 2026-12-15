@@ -1,0 +1,598 @@
+{
+  "source": "authored",
+  "source_sha256": "0fcdeac583f984d4756bd5a9dce34f1947e544be6fc7f7b1b14497745ba6de1d",
+  "count": 14,
+  "policies": {
+    "before": "conservative-v1",
+    "after": "zh-context-v1"
+  },
+  "before": {
+    "S": 33,
+    "D": 5,
+    "I": 3,
+    "N": 119,
+    "edits": 41,
+    "cer": 0.3445378151260504
+  },
+  "after": {
+    "S": 11,
+    "D": 6,
+    "I": 1,
+    "N": 123,
+    "edits": 18,
+    "cer": 0.14634146341463414
+  },
+  "changed_cer_ids": [
+    "clock",
+    "duration",
+    "volume",
+    "temperature",
+    "wrong-minute",
+    "wrong-unit",
+    "precision",
+    "denominator",
+    "truncated"
+  ],
+  "fewer_edits": [
+    "clock",
+    "duration",
+    "volume",
+    "temperature",
+    "wrong-minute",
+    "wrong-unit",
+    "precision"
+  ],
+  "more_edits": [
+    "truncated"
+  ],
+  "changed_N_ids": [
+    "temperature",
+    "wrong-minute",
+    "denominator",
+    "truncated"
+  ],
+  "rows": [
+    {
+      "id": "clock",
+      "raw": {
+        "reference": "请在09:05提示我浇花。",
+        "asr": "请在九点零五分提示我浇花"
+      },
+      "before": {
+        "reference": "请在09:05提示我浇花",
+        "asr": "请在九点零五分提示我浇花",
+        "S": 5,
+        "D": 0,
+        "I": 0,
+        "N": 12,
+        "edits": 5,
+        "cer": 0.4166666666666667
+      },
+      "after": {
+        "reference": "请在九点零五分提示我浇花",
+        "asr": "请在九点零五分提示我浇花",
+        "S": 0,
+        "D": 0,
+        "I": 0,
+        "N": 12,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "clock",
+            "from": "请在09:05",
+            "to": "请在九点零五分"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -5,
+      "delta_N": 0
+    },
+    {
+      "id": "duration",
+      "raw": {
+        "reference": "散步还剩15分钟。",
+        "asr": "散步还剩十五分钟"
+      },
+      "before": {
+        "reference": "散步还剩15分钟",
+        "asr": "散步还剩十五分钟",
+        "S": 2,
+        "D": 0,
+        "I": 0,
+        "N": 8,
+        "edits": 2,
+        "cer": 0.25
+      },
+      "after": {
+        "reference": "散步还剩十五分钟",
+        "asr": "散步还剩十五分钟",
+        "S": 0,
+        "D": 0,
+        "I": 0,
+        "N": 8,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "15分钟",
+            "to": "十五分钟"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -2,
+      "delta_N": 0
+    },
+    {
+      "id": "volume",
+      "raw": {
+        "reference": "倒入0.75升清水。",
+        "asr": "倒入零点七五升清水"
+      },
+      "before": {
+        "reference": "倒入0.75升清水",
+        "asr": "倒入零点七五升清水",
+        "S": 4,
+        "D": 0,
+        "I": 0,
+        "N": 9,
+        "edits": 4,
+        "cer": 0.4444444444444444
+      },
+      "after": {
+        "reference": "倒入零点七五升清水",
+        "asr": "倒入零点七五升清水",
+        "S": 0,
+        "D": 0,
+        "I": 0,
+        "N": 9,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "0.75升",
+            "to": "零点七五升"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -4,
+      "delta_N": 0
+    },
+    {
+      "id": "temperature",
+      "raw": {
+        "reference": "目标温度为6℃。",
+        "asr": "目标温度为六摄氏度"
+      },
+      "before": {
+        "reference": "目标温度为6°c",
+        "asr": "目标温度为六摄氏度",
+        "S": 3,
+        "D": 0,
+        "I": 1,
+        "N": 8,
+        "edits": 4,
+        "cer": 0.5
+      },
+      "after": {
+        "reference": "目标温度为六摄氏度",
+        "asr": "目标温度为六摄氏度",
+        "S": 0,
+        "D": 0,
+        "I": 0,
+        "N": 9,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "6°c",
+            "to": "六摄氏度"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -4,
+      "delta_N": 1
+    },
+    {
+      "id": "negation",
+      "raw": {
+        "reference": "请勿在傍晚启动清扫。",
+        "asr": "请在傍晚启动清扫"
+      },
+      "before": {
+        "reference": "请勿在傍晚启动清扫",
+        "asr": "请在傍晚启动清扫",
+        "S": 0,
+        "D": 1,
+        "I": 0,
+        "N": 9,
+        "edits": 1,
+        "cer": 0.1111111111111111
+      },
+      "after": {
+        "reference": "请勿在傍晚启动清扫",
+        "asr": "请在傍晚启动清扫",
+        "S": 0,
+        "D": 1,
+        "I": 0,
+        "N": 9,
+        "edits": 1,
+        "cer": 0.1111111111111111
+      },
+      "trace": {
+        "reference": [],
+        "asr": []
+      },
+      "changed_cer": false,
+      "delta_edits": 0,
+      "delta_N": 0
+    },
+    {
+      "id": "wrong-minute",
+      "raw": {
+        "reference": "请在16:03提醒我带伞。",
+        "asr": "请在十六点三十分提醒我带伞"
+      },
+      "before": {
+        "reference": "请在16:03提醒我带伞",
+        "asr": "请在十六点三十分提醒我带伞",
+        "S": 5,
+        "D": 0,
+        "I": 1,
+        "N": 12,
+        "edits": 6,
+        "cer": 0.5
+      },
+      "after": {
+        "reference": "请在十六点零三分提醒我带伞",
+        "asr": "请在十六点三十分提醒我带伞",
+        "S": 2,
+        "D": 0,
+        "I": 0,
+        "N": 13,
+        "edits": 2,
+        "cer": 0.15384615384615385
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "clock",
+            "from": "请在16:03",
+            "to": "请在十六点零三分"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -4,
+      "delta_N": 1
+    },
+    {
+      "id": "wrong-unit",
+      "raw": {
+        "reference": "背包限重8kg。",
+        "asr": "背包限重八克"
+      },
+      "before": {
+        "reference": "背包限重8kg",
+        "asr": "背包限重八克",
+        "S": 2,
+        "D": 1,
+        "I": 0,
+        "N": 7,
+        "edits": 3,
+        "cer": 0.42857142857142855
+      },
+      "after": {
+        "reference": "背包限重八千克",
+        "asr": "背包限重八克",
+        "S": 0,
+        "D": 1,
+        "I": 0,
+        "N": 7,
+        "edits": 1,
+        "cer": 0.14285714285714285
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "8kg",
+            "to": "八千克"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -2,
+      "delta_N": 0
+    },
+    {
+      "id": "approximate",
+      "raw": {
+        "reference": "准备两三张贴纸。",
+        "asr": "准备23张贴纸"
+      },
+      "before": {
+        "reference": "准备两三张贴纸",
+        "asr": "准备23张贴纸",
+        "S": 2,
+        "D": 0,
+        "I": 0,
+        "N": 7,
+        "edits": 2,
+        "cer": 0.2857142857142857
+      },
+      "after": {
+        "reference": "准备两三张贴纸",
+        "asr": "准备23张贴纸",
+        "S": 2,
+        "D": 0,
+        "I": 0,
+        "N": 7,
+        "edits": 2,
+        "cer": 0.2857142857142857
+      },
+      "trace": {
+        "reference": [],
+        "asr": []
+      },
+      "changed_cer": false,
+      "delta_edits": 0,
+      "delta_N": 0
+    },
+    {
+      "id": "precision",
+      "raw": {
+        "reference": "样品净重1.20千克。",
+        "asr": "样品净重一点二千克"
+      },
+      "before": {
+        "reference": "样品净重1.20千克",
+        "asr": "样品净重一点二千克",
+        "S": 3,
+        "D": 1,
+        "I": 0,
+        "N": 10,
+        "edits": 4,
+        "cer": 0.4
+      },
+      "after": {
+        "reference": "样品净重一点二零千克",
+        "asr": "样品净重一点二千克",
+        "S": 0,
+        "D": 1,
+        "I": 0,
+        "N": 10,
+        "edits": 1,
+        "cer": 0.1
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "1.20千克",
+            "to": "一点二零千克"
+          }
+        ],
+        "asr": []
+      },
+      "changed_cer": true,
+      "delta_edits": -3,
+      "delta_N": 0
+    },
+    {
+      "id": "denominator",
+      "raw": {
+        "reference": "等候35分钟。",
+        "asr": "等候36分钟"
+      },
+      "before": {
+        "reference": "等候35分钟",
+        "asr": "等候36分钟",
+        "S": 1,
+        "D": 0,
+        "I": 0,
+        "N": 6,
+        "edits": 1,
+        "cer": 0.16666666666666666
+      },
+      "after": {
+        "reference": "等候三十五分钟",
+        "asr": "等候三十六分钟",
+        "S": 1,
+        "D": 0,
+        "I": 0,
+        "N": 7,
+        "edits": 1,
+        "cer": 0.14285714285714285
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "35分钟",
+            "to": "三十五分钟"
+          }
+        ],
+        "asr": [
+          {
+            "rule": "quantity",
+            "from": "36分钟",
+            "to": "三十六分钟"
+          }
+        ]
+      },
+      "changed_cer": true,
+      "delta_edits": 0,
+      "delta_N": 1
+    },
+    {
+      "id": "truncated",
+      "raw": {
+        "reference": "建议预热34分钟。",
+        "asr": "建议预热3分钟"
+      },
+      "before": {
+        "reference": "建议预热34分钟",
+        "asr": "建议预热3分钟",
+        "S": 0,
+        "D": 1,
+        "I": 0,
+        "N": 8,
+        "edits": 1,
+        "cer": 0.125
+      },
+      "after": {
+        "reference": "建议预热三十四分钟",
+        "asr": "建议预热三分钟",
+        "S": 0,
+        "D": 2,
+        "I": 0,
+        "N": 9,
+        "edits": 2,
+        "cer": 0.2222222222222222
+      },
+      "trace": {
+        "reference": [
+          {
+            "rule": "quantity",
+            "from": "34分钟",
+            "to": "三十四分钟"
+          }
+        ],
+        "asr": [
+          {
+            "rule": "quantity",
+            "from": "3分钟",
+            "to": "三分钟"
+          }
+        ]
+      },
+      "changed_cer": true,
+      "delta_edits": 1,
+      "delta_N": 1
+    },
+    {
+      "id": "identifier",
+      "raw": {
+        "reference": "储物柜编号是07。",
+        "asr": "储物柜编号是七"
+      },
+      "before": {
+        "reference": "储物柜编号是07",
+        "asr": "储物柜编号是七",
+        "S": 1,
+        "D": 1,
+        "I": 0,
+        "N": 8,
+        "edits": 2,
+        "cer": 0.25
+      },
+      "after": {
+        "reference": "储物柜编号是07",
+        "asr": "储物柜编号是七",
+        "S": 1,
+        "D": 1,
+        "I": 0,
+        "N": 8,
+        "edits": 2,
+        "cer": 0.25
+      },
+      "trace": {
+        "reference": [],
+        "asr": []
+      },
+      "changed_cer": false,
+      "delta_edits": 0,
+      "delta_N": 0
+    },
+    {
+      "id": "score",
+      "raw": {
+        "reference": "比赛比分为12:15。",
+        "asr": "比赛比分为十二点十五分"
+      },
+      "before": {
+        "reference": "比赛比分为12:15",
+        "asr": "比赛比分为十二点十五分",
+        "S": 5,
+        "D": 0,
+        "I": 1,
+        "N": 10,
+        "edits": 6,
+        "cer": 0.6
+      },
+      "after": {
+        "reference": "比赛比分为12:15",
+        "asr": "比赛比分为十二点十五分",
+        "S": 5,
+        "D": 0,
+        "I": 1,
+        "N": 10,
+        "edits": 6,
+        "cer": 0.6
+      },
+      "trace": {
+        "reference": [],
+        "asr": []
+      },
+      "changed_cer": false,
+      "delta_edits": 0,
+      "delta_N": 0
+    },
+    {
+      "id": "control",
+      "raw": {
+        "reference": "先检查门锁！",
+        "asr": "先检查门锁"
+      },
+      "before": {
+        "reference": "先检查门锁",
+        "asr": "先检查门锁",
+        "S": 0,
+        "D": 0,
+        "I": 0,
+        "N": 5,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "after": {
+        "reference": "先检查门锁",
+        "asr": "先检查门锁",
+        "S": 0,
+        "D": 0,
+        "I": 0,
+        "N": 5,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "trace": {
+        "reference": [],
+        "asr": []
+      },
+      "changed_cer": false,
+      "delta_edits": 0,
+      "delta_N": 0
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 用于比较同一批文本在两个 TTS 版本上的发音准确性、声纹相似度和主观听感。支持按样本 ID 合并推理结果，按场景或长度分组统计，并生成离线 A/B 盲评包。适用于模型微调、推理参数调整和文本前处理变更后的回归分析。
 
-[数据接入](docs/input.md) · [听评与回归规范](docs/review.md) · [English protocol](docs/protocol.md) · [输入样例](examples/pairs.json) · [逐条指标](examples/metrics.json) · [复核清单](examples/review.json)
+[数据接入](docs/input.md) · [中文 CER 规则审计](docs/cer-audit.md) · [听评与回归规范](docs/review.md) · [English protocol](docs/protocol.md) · [输入样例](examples/pairs.json) · [逐条指标](examples/metrics.json) · [复核清单](examples/review.json)
 
 ## 评测设计
 
@@ -75,6 +75,17 @@ python -m voice_eval score build/run01/pairs.json --out build/run01/report
 - **声纹相似度 SIM**。计算各侧声纹向量与同一参考向量的余弦相似度，按样本计算候选减基线。对有效差值等权求均值，按样本对有放回抽样 2,000 次，报告探索性 95% 百分位区间。少于两对时不生成区间。
 - **覆盖率**。合成成功数、有效转写对数和有效声纹对数分别统计。若候选版本在困难样本上集中失败，仅比较有效对可能高估其表现。
 - **解释边界**。声纹相似度无法衡量自然度。重复文本、同一说话人的多次采样等相关观测应另做聚类重采样。微型样例的区间仅用于验证实现。
+
+### 固定转写的 CER 规则审计
+
+评估新的文本规则时，保留同一份原始转写，分别检查编辑次数和参考字符数。“等候35分钟”和“等候36分钟”展开成汉字后仍只相差一个字，参考字符数却从 6 变为 7。下列独立命令生成逐条差异和改写记录，默认版本评测仍使用原规则。
+
+```bash
+python -m voice_eval.cer_audit examples/cer-audit/fixed.jsonl --origin authored --out build/cer-audit.json
+python -m voice_eval check examples/cer-audit/expected.json build/cer-audit.json
+```
+
+[14 条自编边界样本](examples/cer-audit/fixed.jsonl) · [逐条差异报告](examples/cer-audit/expected.json) · [规则适用范围与接入说明](docs/cer-audit.md)
 
 ## 离线听评
 
